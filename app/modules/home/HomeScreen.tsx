@@ -1,5 +1,6 @@
 import React, { type FC } from 'react';
 import { Text, View } from 'react-native';
+import KeyframeAnimation from '../Reanimated/KeyframeAnimation';
 import { Strings } from '../../constants';
 import { useTheme } from '../../hooks';
 import ValueXY from '../Animation/AnimatedAPI/ValueXY';
@@ -12,6 +13,13 @@ import EasingAnimation from '../Animation/AnimatedAPI/EasingAnimation';
 import NestingFunctions from '../Animation/AnimatedAPI/NestingFunctions';
 import CustomAnimatedComponent from '../Animation/AnimatedAPI/CustomAnimatedComponent';
 import LayoutAnimationExample from '../Animation/AnimatedAPI/LayoutAnimation';
+import ReanimatedBasic from '../Reanimated/Basic';
+import Methods from '../Reanimated/Methods';
+import HooksExamples from '../Reanimated/Hooks';
+import ScrollHandler from '../Reanimated/ScrollHandler';
+import ScrollOffsetExample from '../Reanimated/ScrollOffset';
+import EnterExitAnimation from '../Reanimated/EnterExitAnimation';
+import ListAnimation from '../Reanimated/ListAnimation';
 
 /**
  * The HomeScreen component with two buttons for navigation respected screen.
@@ -34,7 +42,15 @@ const HomeScreen: FC = (): React.ReactElement => {
       {/* <EasingAnimation /> */}
       {/* <NestingFunctions /> */}
       {/* <CustomAnimatedComponent /> */}
-      <LayoutAnimationExample />
+      {/* <LayoutAnimationExample /> */}
+      {/* <ReanimatedBasic /> */}
+      {/* <Methods /> */}
+      {/* <HooksExamples /> */}
+      {/* <ScrollHandler /> */}
+      {/* <ScrollOffsetExample /> */}
+      {/* <EnterExitAnimation /> */}
+      {/* <ListAnimation /> */}
+      <KeyframeAnimation />
     </View>
   );
 };
