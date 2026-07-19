@@ -5,6 +5,7 @@ import { AppConst } from '../constants';
 
 import { reduxStorage } from '../services';
 import { AuthReducer } from './auth';
+import { FeedReducer } from './feed';
 /**
  * The Configuring persistConfig object for ReduxStorage.
  * @type {object}
@@ -19,7 +20,7 @@ const persistConfig = {
   version: 1,
   storage: reduxStorage,
   whitelist: ['auth'], // Whitelist (Save Specific Reducers)
-  blacklist: ['nav', 'navigation'] // Blacklist (Don't Save Specific Reducers)
+  blacklist: ['nav', 'navigation', 'feed'] // Blacklist (Don't Save Specific Reducers)
 };
 
 /**
@@ -27,7 +28,8 @@ const persistConfig = {
  * @returns {Object} The new reducers of the application.
  */
 const rootReducer = combineReducers({
-  auth: AuthReducer
+  auth: AuthReducer,
+  feed: FeedReducer
 });
 
 /**

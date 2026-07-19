@@ -3,5 +3,6 @@
  * @type {Object}
  */
 export default Object.freeze({
-  signin: '/login'
+  signin: '/login',
+  feedList: '/feed/:tab'
 });

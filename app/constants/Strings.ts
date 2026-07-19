@@ -58,7 +58,8 @@ const Home = freezeStringsObject({
   lightTheme: I18n.t('home:lightTheme'),
   darkTheme: I18n.t('home:darkTheme'),
   deepLinkSignin: I18n.t('home:deepLinkSignin'),
-  deepLinkDetails: I18n.t('home:deepLinkDetails')
+  deepLinkDetails: I18n.t('home:deepLinkDetails'),
+  feedButton: I18n.t('home:feedButton')
 });
 
 const Details = freezeStringsObject({
@@ -69,6 +70,16 @@ const Auth = freezeStringsObject({
   hintEmail: I18n.t('auth:hintEmail'),
   hintPassword: I18n.t('auth:hintPassword'),
   btnSignIn: I18n.t('auth:btnSignIn')
+});
+
+const Feed = freezeStringsObject({
+  description: I18n.t('feed:description'),
+  tabAll: I18n.t('feed:tabAll'),
+  tabFollowing: I18n.t('feed:tabFollowing'),
+  tabTrending: I18n.t('feed:tabTrending'),
+  tabSaved: I18n.t('feed:tabSaved'),
+  emptyList: I18n.t('feed:emptyList'),
+  loadMoreError: I18n.t('feed:loadMoreError')
 });
 
 /**
@@ -82,5 +93,6 @@ export default Object.freeze({
   YupError,
   Home,
   Details,
-  Auth
+  Auth,
+  Feed
 });

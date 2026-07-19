@@ -3,7 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
 import { AppConst, ROUTES } from '../constants';
 import { useTheme } from '../hooks';
-import { HomeScreen } from '../modules';
+import { FeedScreen, HomeScreen } from '../modules';
 import { Colors } from '../theme';
 import { getLinkConfiguration, navigationRef } from '../utils';
 
@@ -22,6 +22,7 @@ type RootStackParamList = {
   [ROUTES.Home]: undefined;
   [ROUTES.Details]: undefined;
   [ROUTES.SignIn]: undefined;
+  [ROUTES.Feed]: undefined;
 };
 
 /**
@@ -67,6 +68,11 @@ const AppContainer = () => {
     >
       <RootStack.Navigator>
         <RootStack.Screen name={ROUTES.Home} component={HomeScreen} />
+        <RootStack.Screen
+          name={ROUTES.Feed}
+          component={FeedScreen}
+          options={{ headerShown: false }}
+        />
       </RootStack.Navigator>
     </NavigationContainer>
   );

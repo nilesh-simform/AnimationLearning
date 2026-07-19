@@ -6,7 +6,8 @@
     "lightTheme": "Light Theme",
     "darkTheme": "Dark Theme",
     "deepLinkSignin": "Deep Link SignIn",
-    "deepLinkDetails": "Deep Link Details"
+    "deepLinkDetails": "Deep Link Details",
+    "feedButton": "Feed"
   },
   "details": {
     "title": "Details Screen"
@@ -39,5 +40,15 @@
     "hintEmail": "Email",
     "hintPassword": "Password",
     "btnSignIn": "Sign In"
+  },
+  "feed": {
+    "greeting": "Hello, {{username}}",
+    "description": "Here's what's happening across your network today. Swipe through the tabs below to explore all the latest updates.",
+    "tabAll": "All",
+    "tabFollowing": "Following",
+    "tabTrending": "Trending",
+    "tabSaved": "Saved",
+    "emptyList": "Nothing to show here yet.",
+    "loadMoreError": "Couldn't load more items. Pull to refresh."
   }
 }
