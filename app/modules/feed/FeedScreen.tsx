@@ -34,7 +34,10 @@ function FeedTabNavigator(): React.ReactElement {
   // of the collapse, instead of lifting off and exposing blank space beneath it.
   const navigatorAnimatedStyle = useAnimatedStyle(() => ({
     transform: [
-      { translateY: collapsibleHeight + getCollapseTranslateY(scrollY.value, collapsibleHeight) }
+      {
+        translateY:
+          collapsibleHeight.value + getCollapseTranslateY(scrollY.value, collapsibleHeight.value)
+      }
     ]
   }));
 
@@ -93,7 +96,11 @@ export default function FeedScreen(): React.ReactElement {
         <View style={{ height: statusBarHeight }} />
         <View style={styles.safeContent}>
           <FeedTabNavigator />
-          <FeedHeader username={username} description={description} />
+          <FeedHeader
+            username={username}
+            description={description}
+            initialCollapsibleHeight={collapsibleHeight}
+          />
         </View>
       </View>
     </FeedScrollProvider>

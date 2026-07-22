@@ -10,7 +10,8 @@ const styles = (theme: ThemeMode) =>
   StyleSheet.create({
     contentContainer: {
       flexGrow: 1,
-      paddingHorizontal: scale(16)
+      paddingHorizontal: scale(16),
+      paddingBottom: scale(100)
     },
     emptyText: {
       color: Colors[theme]?.gray,

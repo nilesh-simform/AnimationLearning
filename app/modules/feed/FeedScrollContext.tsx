@@ -45,8 +45,13 @@ interface FeedScrollContextType {
   activeTabScrollY: SharedValue<Record<FEED_TAB_ROUTES, number>>;
   /** The tab currently focused - only its scroll deltas are allowed to drive scrollY. */
   focusedTabKey: SharedValue<FEED_TAB_ROUTES>;
-  /** Height (px) of the region above the tab bar - the interpolation range for the collapse. */
-  collapsibleHeight: number;
+  /**
+   * Height (px) of the region above the tab bar - the interpolation range for the collapse.
+   * Starts at the seed estimate passed to FeedScrollProvider and is corrected once FeedHeader
+   * measures its real content via onLayout, so screens with no/short/long descriptions all get
+   * the right amount of reserved space instead of a one-size-fits-all constant.
+   */
+  collapsibleHeight: SharedValue<number>;
   /** Height (px) of the sticky tab bar itself. */
   tabBarHeight: number;
   /**
@@ -56,11 +61,14 @@ interface FeedScrollContextType {
   onTabScroll: (routeKey: FEED_TAB_ROUTES, offsetY: number) => void;
   /** Marks which tab is currently focused - call from JS when the active tab index changes. */
   setFocusedTab: (routeKey: FEED_TAB_ROUTES) => void;
+  /** Updates collapsibleHeight to a real measured value - call from FeedHeader's onLayout. */
+  setCollapsibleHeight: (height: number) => void;
 }
 
 const FeedScrollContext = createContext<FeedScrollContextType | undefined>(undefined);
 
 interface FeedScrollProviderProps {
+  /** Initial estimate used until FeedHeader's onLayout reports the real measured height. */
   collapsibleHeight: number;
   tabBarHeight: number;
 }
@@ -72,11 +80,12 @@ interface FeedScrollProviderProps {
  * @returns {React.ReactElement} the provider wrapping the Feed screen's children.
  */
 export function FeedScrollProvider({
-  collapsibleHeight,
+  collapsibleHeight: initialCollapsibleHeight,
   tabBarHeight,
   children
 }: PropsWithChildren<FeedScrollProviderProps>): React.ReactElement {
   const scrollY = useSharedValue<number>(0);
+  const collapsibleHeight = useSharedValue<number>(initialCollapsibleHeight);
   const focusedTabKey = useSharedValue<FEED_TAB_ROUTES>(FEED_TAB_ROUTES.All);
   const activeTabScrollY = useSharedValue<Record<FEED_TAB_ROUTES, number>>({
     [FEED_TAB_ROUTES.All]: 0,
@@ -107,7 +116,8 @@ export function FeedScrollProvider({
           // otherwise a tab that's already at y=0 (e.g. just switched to, never scrolled) has no
           // room to produce the negative delta needed to reveal a header hidden by another tab.
           // eslint-disable-next-line react-hooks/immutability -- Reanimated shared values are mutated via `.value` by design
-          scrollY.value = clampedOffsetY === 0 ? 0 : clamp(scrollY.value + delta, 0, collapsibleHeight);
+          scrollY.value =
+            clampedOffsetY === 0 ? 0 : clamp(scrollY.value + delta, 0, collapsibleHeight.value);
         }
       },
       setFocusedTab: (routeKey: FEED_TAB_ROUTES) => {
@@ -119,6 +129,14 @@ export function FeedScrollProvider({
           // eslint-disable-next-line react-hooks/immutability -- Reanimated shared values are mutated via `.value` by design
           scrollY.value = 0;
         }
+      },
+      setCollapsibleHeight: (height: number) => {
+        // eslint-disable-next-line react-hooks/immutability -- Reanimated shared values are mutated via `.value` by design
+        collapsibleHeight.value = height;
+        // Re-clamp scrollY against the newly measured bound, in case content (and thus the
+        // reserved height) changed after the user had already scrolled against the old estimate.
+        // eslint-disable-next-line react-hooks/immutability -- Reanimated shared values are mutated via `.value` by design
+        scrollY.value = clamp(scrollY.value, 0, height);
       }
     }),
     [scrollY, activeTabScrollY, focusedTabKey, collapsibleHeight, tabBarHeight]

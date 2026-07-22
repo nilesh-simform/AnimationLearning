@@ -26,13 +26,14 @@ const styles = (theme: ThemeMode) =>
     greetingRow: {
       alignItems: 'center',
       flexDirection: 'row',
-      flex: 1,
-      justifyContent: 'space-between'
+      justifyContent: 'space-between',
+      width: '100%'
     },
     greetingText: {
       color: Colors[theme]?.black,
       fontSize: scale(18),
-      fontWeight: '600'
+      fontWeight: '600',
+      marginBottom: scale(10)
     }
   });
 
